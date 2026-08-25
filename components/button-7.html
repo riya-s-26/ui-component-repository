@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sharp Stingray Button Preview</title>
+    <style>
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background: #eef0f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .btn-container {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .btn {
+            position: relative;
+            padding: 14px 42px;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #d97706;
+            text-transform: uppercase;
+            background: linear-gradient(180deg, #fca5a5 0%, #f87171 50%, #ef4444 100%);
+            border: 3px solid #fb923c;
+            border-radius: 50px;
+            cursor: pointer;
+            outline: none;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.35);
+            transition: all 0.3s ease;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 55%;
+            background: #dc2626;
+            clip-path: polygon(0 50%, 12% 80%, 25% 35%, 38% 75%, 50% 25%, 65% 85%, 80% 30%, 92% 70%, 100% 45%, 100% 100%, 0% 100%);
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 2;
+        }
+
+        .reflection {
+            transform: scaleY(-1);
+            opacity: 0.3;
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 80%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent 80%);
+            margin-top: 4px;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="btn-container">
+        <button class="btn">
+            <span>WELCOME</span>
+        </button>
+        <div class="reflection">
+            <button class="btn">
+                <span>WELCOME</span>
+            </button>
+        </div>
+    </div>
+</body>
+</html>

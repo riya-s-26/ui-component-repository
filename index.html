@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <title>UI Component Repository</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="header-inner">
+            <a class="brand" href="#">
+                <span class="brand-mark">✦</span>
+                <span>
+                    <strong>Cozmoh Intelligence</strong>
+                    <small>UI Component Repository</small>
+                </span>
+            </a>
+
+        </div>
+    </header>
+
+<main class="container">
+    <!--<div class="toolbar">
+
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="Search components..."
+    >-->
+    <section class="hero">
+        <div>
+            <span class="eyebrow">COMPONENT LIBRARY</span>
+            <h1>Build faster with reusable UI.</h1>
+            <p>Explore, preview and access your curated collection of interface components.</p>
+        </div>
+    </section>
+
+    <section class="toolbar" aria-label="Component search and filters">
+        <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="Search components by name or category..."
+                autocomplete="off"
+            >
+            <button id="clearSearch" class="clear-search" type="button" aria-label="Clear search">×</button>
+        </div>
+
+        <div class="toolbar-row">
+            <div class="filters" role="group" aria-label="Filter by category">
+                <button class="filter-btn active" data-filter="all" type="button">All</button>
+                <button class="filter-btn" data-filter="buttons" type="button">Buttons</button>
+                <button class="filter-btn" data-filter="cards" type="button">Cards</button>
+                <button class="filter-btn" data-filter="inputs" type="button">Inputs</button>
+                <button class="filter-btn" data-filter="loaders" type="button">Loaders</button>
+                <button class="filter-btn" data-filter="checkboxes" type="button">Checkboxes</button>
+            </div>
+
+            <div class="toolbar-actions">
+                <span id="resultsInfo" class="results-info">Showing all components</span>
+                <button id="addComponentBtn" class="add-btn" type="button">
+                    <span>+</span> Add Component
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">⌕</div>
+        <h3>No components found</h3>
+        <p>Try another name or category.</p>
+    </div>
+
+        <!-- ================= BUTTONS ================= -->
+
+        <section class="component-section buttons">
+
+            <h2>Buttons</h2>
+
+            <div class="component-grid" id="buttonsGrid">
+            </div>
+
+        </section>
+
+
+        <!-- ================= CARDS ================= -->
+
+        <section class="component-section cards">
+
+    <h2>Cards</h2>
+
+    <div class="component-grid" id="cardsGrid">
+            </div>
+
+        </section>
+
+         <!-- ================= INPUTS ================= -->
+
+        <section class="component-section inputs">
+
+            <h2>Inputs</h2>
+
+            <div class="component-grid" id="inputsGrid">
+                </div>
+                </section>
+
+
+        <!-- ================= LOADERS ================= -->
+
+        <section class="component-section loaders">
+
+            <h2>Loaders</h2>
+
+            <div class="component-grid" id="loadersGrid"></div>
+                        </section>
+
+
+        <!-- ================= CHECKBOXES ================= -->
+
+        <section class="component-section checkboxes">
+
+            <h2>Checkboxes</h2>
+
+            <div class="component-grid" id="checkboxesGrid">
+            </div>
+
+        </section>
+        
+
+
+
+        <!-- ADD COMPONENT MODAL -->
+        <div id="modalBackdrop" class="modal-backdrop hidden" aria-hidden="true">
+            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+                <div class="modal-header">
+                    <div>
+                        <span class="section-kicker">NEW COMPONENT</span>
+                        <h2 id="modalTitle">Add Component</h2>
+                    </div>
+                    <button id="closeModal" class="modal-close" type="button" aria-label="Close">×</button>
+                </div>
+
+                <form id="addComponentForm">
+                    <label>
+                        Component name
+                        <input type="text" id="componentName" placeholder="e.g. Glass Button" required>
+                    </label>
+
+                    <label>
+                        Category
+                        <select id="componentCategory" required>
+                            <option value="" selected disabled>Select a category</option>
+                            <option value="Buttons">Buttons</option>
+                            <option value="Cards">Cards</option>
+                            <option value="Inputs">Inputs</option>
+                            <option value="Loaders">Loaders</option>
+                            <option value="Checkboxes">Checkboxes</option>
+                           
+                        </select>
+                    </label>
+
+                    <label>
+                        Component link
+                        <input type="url" id="componentLink" placeholder="https://..." required>
+                    </label>
+
+            
+
+                    <div id="formError" class="form-error" role="alert"></div>
+
+                    <div class="modal-actions">
+                        <button id="cancelModal" class="cancel-btn" type="button">Cancel</button>
+                        <button id="saveComponent" class="save-btn" type="submit">Add Component</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    <!-- Add Component Modal 
+    <div class="modal" id="addModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <h2>Add New Component</h2>
+            
+            <input type="text" id="compName" placeholder="Component Name (e.g., My Button)" required>
+            
+            <select id="compCategory" required>
+                <option value="">Select Category</option>
+                <option value="Buttons">Buttons</option>
+                <option value="Cards">Cards</option>
+                <option value="Inputs">Inputs</option>
+                <option value="Loaders">Loaders</option>
+                <option value="Checkboxes">Checkboxes</option>
+            </select>
+            
+            <input type="text" id="compLink" placeholder="Component Link (e.g., components/my-button.html)" required oninput="updatePreview()">
+            
+            <h3 style="margin-top: 20px; margin-bottom: 10px;">Preview:</h3>
+            <div style="border: 1px solid #ddd; border-radius: 4px; width: 100%; height: 250px; background: #f9f9f9; margin-bottom: 20px;">
+                <iframe id="previewFrame" style="width: 100%; height: 100%; border: none;" title="Component Preview"></iframe>
+            </div>
+            
+            <button onclick="addComponent()">Add Component</button>
+            <button class="modal-close" onclick="closeModal()">Cancel</button>
+        </div>
+    </div>-->
+    </main>
+
+    <script src="script.js"></script>
+    
+
+</body>
+
+</html>
